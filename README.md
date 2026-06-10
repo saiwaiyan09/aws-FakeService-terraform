@@ -81,6 +81,7 @@ The successful sequential cross-VPC microservice handshakes were verified throug
   },
   "code": 200
 }
+```
 
 ## 🚀 Deployment Instructions
 
@@ -93,14 +94,17 @@ The successful sequential cross-VPC microservice handshakes were verified throug
 2. Initialize the backend providers and download local core module registries:
    ```bash
    terraform init
+   ```
 3. Evaluate the structural components blueprint and dry-run execution manifests:
-    ```bash
-    terraform plan
-4. Build out the 44 modular AWS Cloud network components automatically:
-    ```bash
-    terraform apply -auto-approve
+   ```bash
+   terraform plan
+   ```
+4. Build out the modular AWS Cloud network components automatically:
+   ```bash
+   terraform apply -auto-approve
+   ```
 
-###💡 Key Takeaways & Skills Applied
+### 💡 Key Takeaways & Skills Applied
 * Multi-VPC network design patterns and isolation strategies.
 * Mastery over complex Terraform variable passing, dependency injection, and child module patterns.
 * Deep understanding of route priorities, gateway attachments, and enterprise network troubleshooting.
@@ -110,3 +114,5 @@ When you are finished exploring the infrastructure, run the following command to
 ```bash
 terraform destroy -auto-approve
 ```
+
+
