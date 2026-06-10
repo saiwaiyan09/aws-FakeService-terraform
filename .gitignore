@@ -1,0 +1,18 @@
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files (Contains secrets and sensitive architecture data)
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+crash.*
+
+# Variables files that might contain secrets
+*.tfvars
+*.tfvars.json
+
+# Override files
+*.override.tf
+*.override.tf.json
