@@ -69,40 +69,26 @@ Statement Service	192.168.0.0/16	Private	NAT Gateway	Account Service
 
 ### 🔐 VPC Peering Model
 
-┌──────────────────────────┐
-│     Customer VPC         │
-│      10.0.0.0/16         │
-│                          │
-│  Customer Service        │
-│       Public             │
-└────────────┬─────────────┘
-             │
-             │ VPC Peering
-             ▼
-┌──────────────────────────┐
-│       Account VPC        │
-│      172.31.0.0/16       │
-│                          │
-│   Account Service        │
-│       Private            │
-└────────────┬─────────────┘
-             │
-             │ VPC Peering
-             ▼
-┌──────────────────────────┐
-│     Statement VPC        │
-│     192.168.0.0/16       │
-│                          │
-│  Statement Service       │
-│       Private            │
-└──────────────────────────┘
-
 
 The routing model intentionally does not create a direct Customer VPC → Statement VPC route.
 
 Because AWS VPC peering is non-transitive, traffic must follow the intended service-to-service dependency chain.
 
 ## 🔒 Security Model
+
+The services are connected through VPC peering:
+
+Customer VPC — 10.0.0.0/16
+
+Customer Service — Public
+↓ VPC Peering
+Account VPC — 172.31.0.0/16
+
+Account Service — Private
+↓ VPC Peering
+Statement VPC — 192.168.0.0/16
+
+Statement Service — Private
 
 The security groups implement service-level network restrictions.
 
@@ -163,45 +149,39 @@ The successful sequential cross-VPC microservice handshakes were verified throug
 
 The following JSON instrumentation confirms the expected end-to-end traversal across the independent VPCs with HTTP 200 OK responses.
 
+```json
 {
   "name": "customer-service",
   "uri": "/",
   "type": "HTTP",
-  "ip_addresses": [
-    "10.0.0.14"
-  ],
+  "ip_addresses": ["10.0.0.14"],
   "duration": "60.026411ms",
   "body": "customer-service",
+  "code": 200,
   "upstream_calls": {
     "http://172.31.0.132:80": {
       "name": "account-service",
       "uri": "http://172.31.0.132:80",
       "type": "HTTP",
-      "ip_addresses": [
-        "172.31.0.132"
-      ],
+      "ip_addresses": ["172.31.0.132"],
       "duration": "56.650737ms",
       "body": "account-service",
+      "code": 200,
       "upstream_calls": {
         "http://192.168.0.139:80": {
           "name": "statement-service",
           "uri": "http://192.168.0.139:80",
           "type": "HTTP",
-          "ip_addresses": [
-            "192.168.0.139"
-          ],
+          "ip_addresses": ["192.168.0.139"],
           "duration": "56.534µs",
           "body": "statement-service",
           "code": 200
         }
-      },
-      "code": 200
+      }
     }
-  },
-  "code": 200
+  }
 }
-
-
+```
 ### ✅ Verification Summary
 
 The test confirms the following sequence:
